@@ -392,9 +392,9 @@ You can use them directly:
 
 ## 📚 Related Documentation
 
-- **[Creating Templates](Creating-Templates.md)** - Apply the design system
-- **[Configuration](Configuration.md)** - Customize the design system
+- **[Creating Templates](Creating-Templates)** - Apply the design system
+- **[Configuration](Configuration)** - Customize the design system
 
 ---
 
-[← Back to Creating Templates](Creating-Templates.md) | [Next: API Reference →](API-Reference.md)
+[← Back to Creating Templates](Creating-Templates) | [Next: API Reference →](API-Reference)

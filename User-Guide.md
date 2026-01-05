@@ -309,10 +309,10 @@ Stronzi is responsive and works on mobile devices:
 
 ## 📚 Next Steps
 
-- **[Creating Templates](Creating-Templates.md)** - Build your own templates
-- **[Design System](Design-System.md)** - Learn the styling system
-- **[API Reference](API-Reference.md)** - Technical documentation
+- **[Creating Templates](Creating-Templates)** - Build your own templates
+- **[Design System](Design-System)** - Learn the styling system
+- **[API Reference](API-Reference)** - Technical documentation
 
 ---
 
-[← Back to Quick Start](Quick-Start.md) | [Next: Creating Templates →](Creating-Templates.md)
+[← Back to Quick Start](Quick-Start) | [Next: Creating Templates →](Creating-Templates)

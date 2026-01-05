@@ -473,4 +473,4 @@ Enforce in CloudFront:
 
 ---
 
-[← Back to Docker Deployment](Docker-Deployment.md) | [Next: Alternative Platforms →](Alternative-Platforms.md)
+[← Back to Docker Deployment](Docker-Deployment) | [Next: Alternative Platforms →](Alternative-Platforms)

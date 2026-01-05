@@ -463,10 +463,10 @@ Before deploying:
 
 After building:
 
-- **[AWS Deployment](AWS-Deployment.md)** - Deploy to AWS
-- **[Docker Deployment](Docker-Deployment.md)** - Containerize
-- **[Alternative Platforms](Alternative-Platforms.md)** - Other hosts
+- **[AWS Deployment](AWS-Deployment)** - Deploy to AWS
+- **[Docker Deployment](Docker-Deployment)** - Containerize
+- **[Alternative Platforms](Alternative-Platforms)** - Other hosts
 
 ---
 
-[← Back to API Reference](API-Reference.md) | [Next: Docker Deployment →](Docker-Deployment.md)
+[← Back to API Reference](API-Reference) | [Next: Docker Deployment →](Docker-Deployment)

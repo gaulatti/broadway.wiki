@@ -178,11 +178,11 @@ If you encounter build errors:
 
 Once installation is complete:
 
-1. Read the [Quick Start](Quick-Start.md) guide
-2. Explore the [Project Structure](Project-Structure.md)
-3. Try the [User Guide](User-Guide.md) to learn how to use the app
-4. Start [Creating Templates](Creating-Templates.md)
+1. Read the [Quick Start](Quick-Start) guide
+2. Explore the [Project Structure](Project-Structure)
+3. Try the [User Guide](User-Guide) to learn how to use the app
+4. Start [Creating Templates](Creating-Templates)
 
 ---
 
-[← Back to Wiki Home](Home.md) | [Next: Quick Start →](Quick-Start.md)
+[← Back to Wiki Home](Home) | [Next: Quick Start →](Quick-Start)

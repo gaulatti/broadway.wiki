@@ -1,6 +1,6 @@
 # Quick Start
 
-Get up and running with Stronzi in 5 minutes! This guide assumes you've already completed the [Installation Guide](Installation-Guide.md).
+Get up and running with Stronzi in 5 minutes! This guide assumes you've already completed the [Installation Guide](Installation-Guide).
 
 ## 🚀 Start the Development Server
 
@@ -137,7 +137,7 @@ Stronzi includes a custom color palette via Tailwind CSS:
 <p className="font-sans">Body text</p>
 ```
 
-See the [Design System](Design-System.md) guide for the complete palette.
+See the [Design System](Design-System) guide for the complete palette.
 
 ## 🔥 Hot Reload
 
@@ -171,10 +171,10 @@ See Stronzi in action: [https://stronzi.gaulatti.com](https://stronzi.gaulatti.c
 
 Now that you're up and running:
 
-- **[User Guide](User-Guide.md)** - Learn all the features
-- **[Creating Templates](Creating-Templates.md)** - Advanced template development
-- **[Design System](Design-System.md)** - Master the styling system
-- **[Project Structure](Project-Structure.md)** - Understand the codebase
+- **[User Guide](User-Guide)** - Learn all the features
+- **[Creating Templates](Creating-Templates)** - Advanced template development
+- **[Design System](Design-System)** - Master the styling system
+- **[Project Structure](Project-Structure)** - Understand the codebase
 
 ## 💡 Tips
 
@@ -185,4 +185,4 @@ Now that you're up and running:
 
 ---
 
-[← Back to Installation](Installation-Guide.md) | [Next: User Guide →](User-Guide.md)
+[← Back to Installation](Installation-Guide) | [Next: User Guide →](User-Guide)

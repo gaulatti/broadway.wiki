@@ -504,4 +504,4 @@ export const defaultProps: MyProps = {
 
 ---
 
-[← Back to Design System](Design-System.md) | [Next: Building Production →](Building-Production.md)
+[← Back to Design System](Design-System) | [Next: Building Production →](Building-Production)

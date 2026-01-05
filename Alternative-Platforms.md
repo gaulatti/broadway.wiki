@@ -632,4 +632,4 @@ surge
 
 ---
 
-[← Back to AWS Deployment](AWS-Deployment.md) | [Return to Wiki Home](Home.md)
+[← Back to AWS Deployment](AWS-Deployment) | [Return to Wiki Home](Home)

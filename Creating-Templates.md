@@ -159,7 +159,7 @@ Use the design system colors:
 <p className="text-sunset">Highlight</p>
 ```
 
-See [Design System](Design-System.md) for the complete palette.
+See [Design System](Design-System) for the complete palette.
 
 ### Typography
 
@@ -385,10 +385,10 @@ See the included templates for inspiration:
 
 ## 🔗 Related Documentation
 
-- **[Design System](Design-System.md)** - Colors and typography
-- **[API Reference](API-Reference.md)** - Template system API
-- **[Type System](Type-System.md)** - TypeScript patterns
+- **[Design System](Design-System)** - Colors and typography
+- **[API Reference](API-Reference)** - Template system API
+- **[Type System](Type-System)** - TypeScript patterns
 
 ---
 
-[← Back to User Guide](User-Guide.md) | [Next: Design System →](Design-System.md)
+[← Back to User Guide](User-Guide) | [Next: Design System →](Design-System)

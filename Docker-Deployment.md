@@ -395,7 +395,7 @@ node_modules
 .git
 .gitignore
 .env*
-*.md
+*
 .vscode
 .idea
 build
@@ -611,10 +611,10 @@ docker-compose -f docker-compose.dev.yml up
 
 ## Next Steps
 
-- **[AWS Deployment](AWS-Deployment.md)** - Deploy to AWS
-- **[Alternative Platforms](Alternative-Platforms.md)** - Other hosting options
-- **[Building Production](Building-Production.md)** - Build optimization
+- **[AWS Deployment](AWS-Deployment)** - Deploy to AWS
+- **[Alternative Platforms](Alternative-Platforms)** - Other hosting options
+- **[Building Production](Building-Production)** - Build optimization
 
 ---
 
-[← Back to Building Production](Building-Production.md) | [Next: AWS Deployment →](AWS-Deployment.md)
+[← Back to Building Production](Building-Production) | [Next: AWS Deployment →](AWS-Deployment)

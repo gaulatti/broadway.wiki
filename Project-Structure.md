@@ -24,7 +24,7 @@ stronzi/
 ├── vite.config.ts           # Vite config
 ├── tailwind.config.js       # Tailwind config
 ├── react-router.config.ts   # React Router config
-└── README.md                # Main readme
+└── README                # Main readme
 ```
 
 ## 🎯 Core Directories
@@ -410,10 +410,10 @@ import { templates } from '~/templates';
 
 ## 📚 Related Documentation
 
-- **[Configuration](Configuration.md)** - Detailed config guides
-- **[Type System](Type-System.md)** - TypeScript patterns
-- **[Creating Templates](Creating-Templates.md)** - Template development
+- **[Configuration](Configuration)** - Detailed config guides
+- **[Type System](Type-System)** - TypeScript patterns
+- **[Creating Templates](Creating-Templates)** - Template development
 
 ---
 
-[← Back to Wiki Home](Home.md) | [Next: API Reference →](API-Reference.md)
+[← Back to Wiki Home](Home) | [Next: API Reference →](API-Reference)
