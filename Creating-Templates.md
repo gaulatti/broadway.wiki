@@ -117,18 +117,19 @@ Stronzi supports several field types for form generation:
 
 ## 📏 Template Dimensions
 
-All templates **must** be 1080×1920 pixels:
+Templates should declare and use explicit dimensions that match their intended output format:
 
 ```tsx
 <div className='w-[1080px] h-[1920px]'>{/* Template content */}</div>
 ```
 
-### Why These Dimensions?
+### Common Dimensions
 
-- Instagram Stories: 1080×1920
-- Facebook Stories: 1080×1920
-- Snapchat Stories: 1080×1920
-- 9:16 aspect ratio (portrait)
+- Story format: 1080×1920 (9:16)
+- Square post: 1080×1080 (1:1)
+- Portrait post: 1080×1350 (4:5)
+- YouTube thumbnail: 1280×720 (16:9)
+- Letter document: 816×1056 (8.5×11 at 96 DPI preview)
 
 ## 🎨 Styling Templates
 
