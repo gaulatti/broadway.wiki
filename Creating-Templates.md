@@ -76,6 +76,12 @@ Stronzi supports several field types for form generation:
 
 **Use for:** Short text like titles, names, URLs
 
+### Date Field
+
+Use `type: 'date'` for a calendar picker. The editor stores a `YYYY-MM-DD` string
+(or an empty string when cleared); the template owns how that date is displayed.
+Newspaper Front Page formats it as `October 3, 2026`.
+
 ### Textarea Field
 
 ```tsx
@@ -130,6 +136,55 @@ Templates should declare and use explicit dimensions that match their intended o
 - Portrait post: 1080×1350 (4:5)
 - YouTube thumbnail: 1280×720 (16:9)
 - Letter document: 816×1056 (8.5×11 at 96 DPI preview)
+
+### Newspaper front page
+
+**Newspaper Front Page** (`newspaper_front_page`) is available in the gallery at
+`/preview/newspaper_front_page` and in the template selector at `/generate`.
+Its 1080×1350 (4:5) portrait canvas matches Brokaw's Instagram post format. PNG
+exports use those exact dimensions. The gallery defaults are the visual fixture;
+all headlines and edition details are fictional. The default publication name is `banger`.
+
+A full-page color photograph fills the canvas. The composition adapts Brokaw's
+Instagram and Broadway's CD-cover visual language: Encode Sans headlines,
+the gaulatti mark, and the `#b21100` accent. A white newspaper masthead, large date
+and volume line above it, and rules distinguish it from a magazine cover.
+One large headline, an optional one-line deck, and two short optional teasers
+keep the copy sparse. The photograph remains visible between the masthead and
+lead headline; top and bottom gradients provide contrast behind the text.
+
+The 13 editable fields cover publication details, photograph/accessible description, lead copy
+and the two teasers. Select the issue date with the editor's calendar control;
+its `YYYY-MM-DD` value is automatically formatted as month, day and year
+on the cover, without a browser time-zone shift. Clear the date to leave it blank;
+invalid date values display `Invalid issue date`. Clear the deck or either teaser headline to omit that
+content; either teaser works independently. Headline line breaks are preserved,
+and supplied text is HTML-escaped. Upload a local image or use a CORS-enabled
+image URL. Photographs are center-cropped to fill the portrait canvas.
+Aboro Regular is used only for the publication name. Its user-supplied WOFF2 is
+packaged at `public/fonts/aboro-regular.woff2`; the source is the downloaded
+`strong-bold-font-aboro-2026-04-07-05-46-51-utc/Aboro-Regular.woff2` font package.
+Aboro, Encode Sans and Libre Franklin faces are declared in `FONT_SETS.newspaper`
+and embedded in PNG export from the same font contract as the preview.
+The gaulatti logo and Aboro masthead share the same 96px line-height token;
+the logo keeps its original proportions. The masthead has 36px of padding above
+and 32px below for separation from the date line and horizontal rule. The photograph's accessible description
+is used only as image alt text; no photo-credit line appears on the cover.
+The artwork does not change with the editor's light/dark theme.
+There is no slogan, cover price, publication website footer, story page reference
+or page number. The date and volume use 30px Encode Sans Semibold (600), with larger section labels and teaser headlines
+for phone viewing.
+
+Keep headlines short and inspect the live preview before export: this is a
+fixed composition, without article pagination or PDF/physical print output.
+The default photograph uses the user-supplied FifthBell CDN AVIF directly:
+`https://cdn.fifthbell.com/media/gotham-chicago-nwsl-sep-25-2026-gotham.chicago.20260926-20260925-212357-001638-DSC03848.avif`.
+The CDN supplies `Access-Control-Allow-Origin: *` for browser preview and PNG embedding.
+
+Implementation: `TemplateNewspaperFrontPage.tsx`, `newspaperFrontPageData.ts`, and
+`newspaper-front-page.hbs`. `newspaper-front-page.test.ts` checks the real fixture,
+all editable-field bindings, full-page image contract, dimensions, escaping,
+line breaks, and independent optional content.
 
 ## 🎨 Styling Templates
 
