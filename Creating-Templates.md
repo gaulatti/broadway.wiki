@@ -136,6 +136,19 @@ Templates should declare and use explicit dimensions that match their intended o
 - Portrait post: 1080×1350 (4:5)
 - YouTube thumbnail: 1280×720 (16:9)
 - Letter document: 816×1056 (8.5×11 at 96 DPI preview)
+- CD front cover: 1500×1500 (square PNG)
+
+### CD cover template
+
+Choose **CD Cover** in `/generate` to edit the cover image, top line, main title,
+and optional subtitle. It works for any kind of CD. The default artwork is packaged locally, and the image
+field also accepts a local upload or a CORS-enabled URL. The preview and PNG
+export use a 1500×1500 square canvas. Use **Print PDF (120 × 120 mm)** to get a
+front insert at physical jewel-case size; print it at 100% or actual size. The
+PDF keeps the type and gaulatti mark as vectors. The mark sits above the red
+accent line, with balanced spacing around the line. This template produces front artwork only; it
+does not include a jewel-case spine, back panel, bleed, or print marks. Check
+your printer's dieline before sending it to a commercial printer.
 
 ### Newspaper front page
 
