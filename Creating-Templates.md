@@ -199,6 +199,22 @@ Implementation: `TemplateNewspaperFrontPage.tsx`, `newspaperFrontPageData.ts`, a
 all editable-field bindings, full-page image contract, dimensions, escaping,
 line breaks, and independent optional content.
 
+### Newspaper front page (landscape)
+
+**Newspaper Front Page (Landscape)** (`newspaper_front_page_landscape`) is the same
+cover on a 7008×4672 (3:2) canvas, matching a 7008×4672 photograph. It is available at
+`/preview/newspaper_front_page_landscape` and in the `/generate` selector, and PNG
+export is exactly 7008×4672. It shares the portrait template's props, fields, fixture,
+date formatting and fonts (`FONT_SETS.newspaper`); only the layout differs. The
+masthead, lead headline (left-aligned, at most 5200px wide) and two teasers are laid out
+for the wide frame at 4× a 1752×1168 design grid. The preview and gallery scales are small
+(0.1 and 0.05) because of the canvas size, and a 7008×4672 export is memory heavy.
+
+Implementation: `TemplateNewspaperFrontPageLandscape.tsx`,
+`newspaper-front-page-landscape.hbs` and the landscape constants in
+`newspaperFrontPageData.ts`; `newspaper-front-page-landscape.test.ts` covers the
+dimensions, field bindings and optional content.
+
 ## 🎨 Styling Templates
 
 ### Using Tailwind CSS
