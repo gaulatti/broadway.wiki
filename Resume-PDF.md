@@ -12,21 +12,72 @@ content must not enlarge a column and cause an empty overflow sheet. Page one
 uses the preview's 38-point main bottom inset; subsequent pages use 40 points.
 The sidebar footer stays within its page's bottom inset.
 
-Resume cards are grouped by `buildResumePaginatedCards` for both preview and PDF.
-After rendering, PDF export validates the actual text line bounds and page count.
-Content outside the printable area rejects the export instead of downloading a
-clipped document. Oversized profile/sidebar content must be shortened; the
-sidebar is not continued onto another page.
+Both renderers follow one plan from `buildResumePaginatedCards`
+(`app/templates/resumeSecondaryLayout.ts`). It runs before rendering, so it
+estimates heights instead of measuring the DOM:
+
+- Text is word-wrapped against the real advance widths of the packaged fonts
+  (`app/templates/resumeTextMetrics.ts`, measured with canvas `measureText`).
+  Kerning is ignored, so estimates run slightly wide and never under-count lines.
+- Card, heading and sidebar heights mirror the paddings, margins, gaps and line
+  heights of the preview components. Page one's main-column budget subtracts the
+  name/contact header. If you change spacing or typography in
+  `resume-letter-shared.tsx` or either page template, update the matching
+  constants in the plan.
+- Cards are never split. A card that does not fit moves to the next page.
+- Earlier Experience is grouped by role so a long early career stays short.
+  Each role prints as one line ("Lead Web Developer · 2013 – 2016"). Its
+  positions run in below it as "Company, Location (dates)", separated by `•`.
+- The page-one sidebar keeps Education, Languages and the intro. It fills the
+  remaining space with Expertise groups in order. Groups that do not fit continue
+  under **Continued** in the sidebar of page two and later pages. If only the
+  sidebar overflows, a continuation page is added with an empty main column.
+
+The preview is the larger renderer, so a plan that fits the preview also fits
+the PDF. After rendering, PDF export still checks the actual text line bounds
+and page count. If content falls outside the printable area, export fails
+instead of downloading a clipped document. Education, Languages and the intro
+are not paginated: if they overflow page one's sidebar on their own, the export
+fails and that content must be shortened.
 
 For the fictional visual regression fixture, select **Resume Letter** at
 `/generate`, choose **Load JSON**, and open
-`public/resume-pagination-example.json`. The result must have three experience
-cards on page one, the fourth card and eleven earlier-experience items on page
-two, and consecutive visible page numbers. Verify both preview pages and use
+`public/resume-pagination-example.json`. The result must have two experience
+cards on page one. Page two holds the other two, followed by Earlier Experience
+as two role groups (Web Developer with ten positions, IT Manager with one), so
+the resume stays at two pages. Six Expertise groups go in page one's sidebar, with
+**Tools & Practices** continued on page two. Page numbers must be consecutive. Verify both preview pages and use
 **Export PDF (Letter)** to inspect the downloaded PDF.
 
-`app/pdf/resume-pagination.test.ts` exercises JSON parsing, the real PDF document,
-packaged fonts, complete content, page dimensions/count, longer timelines, and
-oversized-sidebar rejection. Run `npm test`, `npm run typecheck`, and
+`app/templates/resume-pagination-layout.test.ts` pins the wrap estimator to line
+counts measured in the browser and checks the plan's budgets and Expertise
+continuation. `app/pdf/resume-pagination.test.ts` covers JSON parsing, the real
+PDF document, packaged fonts, complete content, page dimensions and count,
+longer timelines, Expertise continued in the sidebar, and rejection of an
+oversized sidebar. Run `npm test`, `npm run typecheck`, and
 `npm run build` after resume changes. The browser and PDF use different layout
 engines, so visual review is still required for changes to wrapping or decoration.
+
+## Earlier Experience in the resume JSON
+
+Schema `2.1.0` stores earlier roles as groups. The author decides what goes in
+each group, how it is labelled, and in what order. The editor's Up/Down buttons
+reorder roles, and positions within a role.
+
+```json
+"earlierExperiences": [
+  {
+    "role": "Lead Web Developer",
+    "date": "2013 – 2016",
+    "positions": [
+      { "company": "Example Labs", "location": "Example City" },
+      { "company": "Example Co", "location": "Example City", "date": "Jan 2015 – Mar 2015" }
+    ]
+  }
+]
+```
+
+`role` and each position's `company` are required. `date` and `location` are
+optional. Files with schema `2.0.0` still load: each free-text Earlier
+Experience entry becomes a role with that text and no positions. **Download
+Template** always writes `2.1.0`.
