@@ -27,7 +27,11 @@ estimates heights instead of measuring the DOM:
 - Cards are never split. A card that does not fit moves to the next page.
 - Earlier Experience is grouped by role so a long early career stays short.
   Each role prints as one line ("Lead Web Developer · 2013 – 2016"). Its
-  positions run in below it as "Company, Location (dates)", separated by `•`.
+  positions run in below it as "Company (Location · dates)", separated by `•`.
+  Consecutive positions that share a location and have no dates of their own
+  print as one entry with the location written once, e.g. "CyberCenter,
+  Cumplo and LINETS (Santiago, Chile)". Only adjacent positions merge, so the
+  authored order is kept; reorder positions to bring same-city jobs together.
 - The page-one sidebar keeps Education, Languages and the intro. It fills the
   remaining space with Expertise groups in order. Groups that do not fit continue
   under **Continued** in the sidebar of page two and later pages. If only the
