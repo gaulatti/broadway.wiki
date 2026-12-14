@@ -85,3 +85,38 @@ reorder roles, and positions within a role.
 optional. Files with schema `2.0.0` still load: each free-text Earlier
 Experience entry becomes a role with that text and no positions. **Download
 Template** always writes `2.1.0`.
+
+## Staff archetype chart
+
+An optional `staffArchetype` section adds a chart to the page-one sidebar,
+between Education and Expertise. It plots exactly four archetypes on the
+corners of a square, clockwise from the top-left in the order the JSON lists
+them. Each score runs 0–5 from the centre (0) to the corner (5). The filled
+shape is **Demonstrated** and the dashed outline is **Next-role affinity**.
+
+```json
+"staffArchetype": {
+  "primary": "right_hand",
+  "secondary": "tech_lead",
+  "archetypes": [
+    { "id": "tech_lead", "label": "Tech Lead", "demonstrated": 4.5, "affinity": 4.9 },
+    { "id": "right_hand", "label": "Right Hand", "demonstrated": 4.5, "affinity": 4.9 },
+    { "id": "solver", "label": "Solver", "demonstrated": 4.5, "affinity": 3.6 },
+    { "id": "architect", "label": "Architect", "demonstrated": 4.1, "affinity": 3.5 }
+  ]
+}
+```
+
+- The ranking is shown on the corner labels, with no extra text: the primary
+  is bold in the accent colour, the secondary is regular, the others are
+  muted. `secondary` is optional.
+- Validation fails with a reason when there aren't exactly four archetypes,
+  ids repeat, a label is empty, a score is outside 0–5, or `primary` /
+  `secondary` don't name a listed id (or name the same one).
+- The block has a fixed height (`STAFF_ARCHETYPE_BLOCK_HEIGHT`, 144pt) that
+  the sidebar plan reserves on page one, so fewer Expertise groups fit there
+  and the rest continue on page two. The geometry lives in
+  `app/templates/resumeArchetype.ts` and is shared by the preview and the PDF.
+- The editor's Staff Archetype section adds or removes the chart, picks the
+  primary and secondary, edits labels and scores, and reorders the corners.
+- Without `staffArchetype` there is no chart, and the sidebar is unchanged.
